@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mamovay - AI Fotoğraf Düzenleme</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">✨</span>
+                <h1>Mamovay</h1>
+            </div>
+            <p class="tagline">AI ile Fotoğraflarınızı Dönüştürün</p>
+        </header>
+
+        <main class="main-content">
+            <div class="upload-section">
+                <div class="upload-area" id="dropZone">
+                    <input type="file" id="fileInput" accept="image/*" hidden>
+                    <div class="upload-placeholder">
+                        <span class="upload-icon">📷</span>
+                        <p>Fotoğrafınızı sürükle & bırak</p>
+                        <span class="upload-or">veya</span>
+                        <button class="upload-btn" onclick="document.getElementById('fileInput').click()">
+                            Dosya Seç
+                        </button>
+                    </div>
+                </div>
+
+                <div class="preview-section" id="previewSection" style="display: none;">
+                    <div class="preview-container">
+                        <img id="previewImage" src="" alt="Önizleme">
+                        <button class="change-image-btn" onclick="resetUpload()">Fotoğraf Değiştir</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tools-section" id="toolsSection" style="display: none;">
+                <div class="tabs">
+                    <button class="tab active" data-tab="background">Arka Plan</button>
+                    <button class="tab" data-tab="style">Stil</button>
+                    <button class="tab" data-tab="object">Nesne</button>
+                    <button class="tab" data-tab="filter">Filtre</button>
+                </div>
+
+                <div class="tab-content active" id="backgroundTab">
+                    <h3>Arka Plan Kaldırma</h3>
+                    <p>Fotoğrafınızdan arka planı otomatik olarak kaldırın</p>
+                    <button class="action-btn" onclick="applyEdit('remove-background')">
+                        Arka Planı Kaldır
+                    </button>
+                </div>
+
+                <div class="tab-content" id="styleTab">
+                    <h3>Stil Uygula</h3>
+                    <div class="style-grid">
+                        <button class="style-card" data-style="impressionist">
+                            <span class="style-icon">🎨</span>
+                            <span>Empresyonist</span>
+                        </button>
+                        <button class="style-card" data-style="pop_art">
+                            <span class="style-icon">🖼️</span>
+                            <span>Pop Art</span>
+                        </button>
+                        <button class="style-card" data-style="watercolor">
+                            <span class="style-icon">💧</span>
+                            <span>Sulu Boya</span>
+                        </button>
+                        <button class="style-card" data-style="oil_painting">
+                            <span class="style-icon">🖼️</span>
+                            <span>Yağlı Boya</span>
+                        </button>
+                        <button class="style-card" data-style="anime">
+                            <span class="style-icon">🎌</span>
+                            <span>Anime</span>
+                        </button>
+                        <button class="style-card" data-style="cyberpunk">
+                            <span class="style-icon">🌆</span>
+                            <span>Cyberpunk</span>
+                        </button>
+                        <button class="style-card" data-style="vintage">
+                            <span class="style-icon">📸</span>
+                            <span>Vintage</span>
+                        </button>
+                        <button class="style-card" data-style="minimalist">
+                            <span class="style-icon">◻️</span>
+                            <span>Minimalist</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="objectTab">
+                    <h3>Nesne Düzenleme</h3>
+                    <div class="object-options">
+                        <div class="option-group">
+                            <label>Nesne Kaldır</label>
+                            <input type="text" id="objectToRemove" placeholder="Kaldırılacak nesne (ör: ağaç, kedi)">
+                            <button class="action-btn" onclick="removeObject()">Kaldır</button>
+                        </div>
+                        <div class="option-group">
+                            <label>Nesne Ekle</label>
+                            <input type="text" id="objectToAdd" placeholder="Eklenecek nesne (ör: kelebek, çiçek)">
+                            <button class="action-btn" onclick="addObject()">Ekle</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="filterTab">
+                    <h3>Filtre Uygula</h3>
+                    <div class="filter-grid">
+                        <button class="filter-card" data-filter="beauty">
+                            <span class="filter-preview beauty"></span>
+                            <span>Güzellik</span>
+                        </button>
+                        <button class="filter-card" data-filter="warm">
+                            <span class="filter-preview warm"></span>
+                            <span>Sıcak</span>
+                        </button>
+                        <button class="filter-card" data-filter="cool">
+                            <span class="filter-preview cool"></span>
+                            <span>Soğuk</span>
+                        </button>
+                        <button class="filter-card" data-filter="dramatic">
+                            <span class="filter-preview dramatic"></span>
+                            <span>Dramatik</span>
+                        </button>
+                        <button class="filter-card" data-filter="black_and_white">
+                            <span class="filter-preview bw"></span>
+                            <span>Siyah Beyaz</span>
+                        </button>
+                        <button class="filter-card" data-filter="sepia">
+                            <span class="filter-preview sepia"></span>
+                            <span>Sepya</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="result-section" id="resultSection" style="display: none;">
+                <h3>Sonuç</h3>
+                <div class="result-container">
+                    <img id="resultImage" src="" alt="Düzenlenmiş fotoğraf">
+                    <div class="result-actions">
+                        <button class="download-btn" onclick="downloadResult()">İndir</button>
+                        <button class="new-edit-btn" onclick="startNewEdit()">Yeni Düzenleme</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+            <div class="loading-content">
+                <div class="spinner"></div>
+                <p>AI çalışıyor...</p>
+                <span>Bu işlem birkaç saniye sürebilir</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
