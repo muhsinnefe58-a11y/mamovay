@@ -9,116 +9,90 @@ class DALLEService:
     def __init__(self):
         self.client = AsyncOpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 
-    async def edit_image(
+    async def generate_from_image(
         self,
         image_bytes: bytes,
         prompt: str,
-        mask_bytes: bytes = None,
         size: str = "1024x1024"
     ) -> str:
-        kwargs = {
-            "model": "dall-e-3",
-            "image": self._bytes_to_file(image_bytes, "image.png"),
-            "prompt": prompt,
-            "n": 1,
-            "size": size,
-            "response_format": "b64_json"
-        }
+        b64_image = base64.b64encode(image_bytes).decode("utf-8")
 
-        if mask_bytes:
-            kwargs["mask"] = self._bytes_to_file(mask_bytes, "mask.png")
+        response = await self.client.chat.completions.create(
+            model="gpt-4o-mini",
+            messages=[
+                {
+                    "role": "user",
+                    "content": [
+                        {"type": "text", "text": f"Create a detailed image prompt based on this photo and the user's request. User request: {prompt}. Output ONLY the image prompt, nothing else."},
+                        {"type": "image_url", "image_url": {"url": f"data:image/png;base64,{b64_image}"}}
+                    ]
+                }
+            ],
+            max_tokens=500
+        )
 
-        response = await self.client.images.edit(**kwargs)
-        return response.data[0].b64_json
+        enhanced_prompt = response.choices[0].message.content
 
-    async def generate_image(
+        img_response = await self.client.images.generate(
+            model="dall-e-3",
+            prompt=enhanced_prompt,
+            n=1,
+            size=size,
+            quality="standard",
+            response_format="b64_json"
+        )
+
+        return img_response.data[0].b64_json
+
+    async def generate_from_prompt(
         self,
         prompt: str,
-        size: str = "1024x1024",
-        quality: str = "standard"
+        size: str = "1024x1024"
     ) -> str:
         response = await self.client.images.generate(
             model="dall-e-3",
             prompt=prompt,
             n=1,
             size=size,
-            quality=quality,
+            quality="standard",
             response_format="b64_json"
         )
         return response.data[0].b64_json
 
     async def remove_background(self, image_bytes: bytes) -> str:
-        prompt = (
-            "Remove the background from this image. "
-            "Keep the main subject intact with a transparent or clean white background. "
-            "Maintain the original quality and details of the subject."
-        )
-        return await self.edit_image(image_bytes, prompt)
+        return await self.generate_from_image(image_bytes, "Remove the background completely. Keep only the main subject with a clean white/transparent background.")
 
-    async def apply_style(
-        self,
-        image_bytes: bytes,
-        style_prompt: str
-    ) -> str:
-        prompt = f"Transform this photo into {style_prompt} style. Keep the original composition and subjects but apply the artistic style."
-        return await self.edit_image(image_bytes, prompt)
+    async def apply_style(self, image_bytes: bytes, style_prompt: str) -> str:
+        return await self.generate_from_image(image_bytes, f"Transform into {style_prompt}. Keep same subjects and composition.")
 
-    async def remove_object(
-        self,
-        image_bytes: bytes,
-        object_name: str
-    ) -> str:
-        prompt = (
-            f"Remove the {object_name} from this image. "
-            "Fill in the background naturally where the object was. "
-            "Make it look as if the object was never there."
-        )
-        return await self.edit_image(image_bytes, prompt)
+    async def remove_object(self, image_bytes: bytes, object_name: str) -> str:
+        return await self.generate_from_image(image_bytes, f"Remove the {object_name} from this image. Fill background naturally.")
 
-    async def add_object(
-        self,
-        image_bytes: bytes,
-        object_description: str
-    ) -> str:
-        prompt = (
-            f"Add {object_description} to this image naturally. "
-            "Make it blend seamlessly with the existing scene. "
-            "Match the lighting, style, and perspective of the original photo."
-        )
-        return await self.edit_image(image_bytes, prompt)
+    async def add_object(self, image_bytes: bytes, object_description: str) -> str:
+        return await self.generate_from_image(image_bytes, f"Add {object_description} to this image naturally, matching lighting and style.")
 
-    async def apply_filter(
-        self,
-        image_bytes: bytes,
-        filter_prompt: str
-    ) -> str:
-        prompt = f"Apply this effect to the image: {filter_prompt}. Enhance the photo while maintaining its original composition."
-        return await self.edit_image(image_bytes, prompt)
-
-    def _bytes_to_file(self, data: bytes, filename: str) -> io.BytesIO:
-        buffer = io.BytesIO(data)
-        buffer.name = filename
-        return buffer
+    async def apply_filter(self, image_bytes: bytes, filter_prompt: str) -> str:
+        return await self.generate_from_image(image_bytes, filter_prompt)
 
     def get_style_prompts(self) -> dict:
         return {
-            "impressionist": "in the style of Impressionist painting with visible brushstrokes and emphasis on light and color",
-            "pop_art": "in Pop Art style with bold colors, comic-like appearance, and Ben-Day dots",
-            "watercolor": "as a delicate watercolor painting with soft edges and flowing colors",
-            "oil_painting": "as a classical oil painting with rich textures and depth",
-            "anime": "in Japanese anime/manga style with large eyes and vibrant colors",
-            "cyberpunk": "in cyberpunk style with neon lights, futuristic elements, and dark atmosphere",
-            "vintage": "in vintage retro style with faded colors and film grain effect",
-            "minimalist": "in minimalist style with clean lines, simple shapes, and limited color palette"
+            "impressionist": "Impressionist painting style with visible brushstrokes and light emphasis",
+            "pop_art": "Pop Art style with bold colors and Ben-Day dots",
+            "watercolor": "Delicate watercolor painting with soft edges",
+            "oil_painting": "Classical oil painting with rich textures",
+            "anime": "Japanese anime/manga style with vibrant colors",
+            "cyberpunk": "Cyberpunk style with neon lights and futuristic elements",
+            "vintage": "Vintage retro style with faded colors and film grain",
+            "minimalist": "Minimalist style with clean lines and limited colors"
         }
 
     def get_filter_prompts(self) -> dict:
         return {
-            "beauty": "Apply professional beauty enhancement: smooth skin, brighten eyes, subtle color correction",
-            "warm": "Apply warm color temperature with golden tones and enhanced saturation",
-            "cool": "Apply cool blue tones with crisp details and enhanced clarity",
-            "dramatic": "Apply dramatic high-contrast effect with deep shadows and bright highlights",
-            "black_and_white": "Convert to elegant black and white with rich tonal range",
-            "sepia": "Apply warm sepia tone for a nostalgic vintage photograph look",
-            "vignette": "Apply subtle vignette effect darkening the edges to draw focus to the center"
+            "beauty": "Professional beauty enhancement: smooth skin, brighten eyes, color correction",
+            "warm": "Warm color temperature with golden tones",
+            "cool": "Cool blue tones with crisp details",
+            "dramatic": "Dramatic high-contrast with deep shadows",
+            "black_and_white": "Elegant black and white with rich tones",
+            "sepia": "Warm sepia tone vintage photograph look",
+            "vignette": "Subtle vignette darkening edges"
         }

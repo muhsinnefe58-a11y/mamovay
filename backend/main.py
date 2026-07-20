@@ -208,7 +208,7 @@ async def generate_image(
             raise HTTPException(status_code=400, detail="Geçersiz resim dosyası")
 
         resized = resize_image(contents)
-        edited_b64 = await dalle_service.edit_image(resized, prompt)
+        edited_b64 = await dalle_service.generate_from_image(resized, prompt)
 
         return EditResponse(
             success=True,
