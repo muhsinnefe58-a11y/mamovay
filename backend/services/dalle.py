@@ -17,6 +17,7 @@ class DALLEService:
         size: str = "1024x1024"
     ) -> str:
         kwargs = {
+            "model": "dall-e-3",
             "image": self._bytes_to_file(image_bytes, "image.png"),
             "prompt": prompt,
             "n": 1,
