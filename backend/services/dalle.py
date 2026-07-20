@@ -16,14 +16,18 @@ class DALLEService:
         mask_bytes: bytes = None,
         size: str = "1024x1024"
     ) -> str:
-        response = await self.client.images.edit(
-            image=self._bytes_to_file(image_bytes, "image.png"),
-            mask=self._bytes_to_file(mask_bytes, "mask.png") if mask_bytes else None,
-            prompt=prompt,
-            n=1,
-            size=size,
-            response_format="b64_json"
-        )
+        kwargs = {
+            "image": self._bytes_to_file(image_bytes, "image.png"),
+            "prompt": prompt,
+            "n": 1,
+            "size": size,
+            "response_format": "b64_json"
+        }
+
+        if mask_bytes:
+            kwargs["mask"] = self._bytes_to_file(mask_bytes, "mask.png")
+
+        response = await self.client.images.edit(**kwargs)
         return response.data[0].b64_json
 
     async def generate_image(
