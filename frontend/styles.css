@@ -12,7 +12,7 @@ body {
 }
 
 .app-container {
-    max-width: 1200px;
+    max-width: 900px;
     margin: 0 auto;
     padding: 20px;
 }
@@ -44,9 +44,8 @@ body {
 }
 
 .tagline {
-    font-size: 18px;
+    font-size: 16px;
     color: #a0a0a0;
-    font-weight: 300;
 }
 
 .main-content {
@@ -125,7 +124,7 @@ body {
 
 .preview-container {
     position: relative;
-    max-width: 500px;
+    max-width: 400px;
 }
 
 .preview-container img {
@@ -152,231 +151,94 @@ body {
     background: #e94560;
 }
 
-.tools-section {
+.prompt-section {
     background: rgba(255, 255, 255, 0.05);
     border-radius: 20px;
-    padding: 30px;
+    padding: 25px;
     backdrop-filter: blur(10px);
 }
 
-.tabs {
+.prompt-box {
     display: flex;
-    gap: 10px;
-    margin-bottom: 30px;
-    flex-wrap: wrap;
+    gap: 15px;
+    align-items: flex-end;
 }
 
-.tab {
+#promptInput {
     flex: 1;
-    min-width: 120px;
-    padding: 12px 20px;
-    font-size: 14px;
-    font-weight: 500;
+    padding: 15px 20px;
+    font-size: 16px;
+    font-family: 'Poppins', sans-serif;
     background: rgba(255, 255, 255, 0.1);
-    color: #ccc;
-    border: none;
-    border-radius: 10px;
-    cursor: pointer;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 15px;
+    color: white;
+    resize: none;
+    outline: none;
     transition: all 0.3s ease;
 }
 
-.tab:hover {
-    background: rgba(255, 255, 255, 0.15);
+#promptInput:focus {
+    border-color: #e94560;
 }
 
-.tab.active {
-    background: linear-gradient(135deg, #e94560, #ff6b6b);
-    color: white;
+#promptInput::placeholder {
+    color: #888;
 }
 
-.tab-content {
-    display: none;
-}
-
-.tab-content.active {
-    display: block;
-    animation: fadeIn 0.3s ease;
-}
-
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-.tab-content h3 {
-    font-size: 24px;
-    margin-bottom: 15px;
-    color: #fff;
-}
-
-.tab-content p {
-    color: #a0a0a0;
-    margin-bottom: 20px;
-}
-
-.action-btn {
-    padding: 14px 28px;
+.send-btn {
+    padding: 15px 30px;
     font-size: 16px;
-    font-weight: 500;
+    font-weight: 600;
     background: linear-gradient(135deg, #00d4aa, #00b894);
     color: white;
     border: none;
-    border-radius: 30px;
+    border-radius: 15px;
     cursor: pointer;
     transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
 }
 
-.action-btn:hover {
+.send-btn:hover {
     transform: scale(1.05);
     box-shadow: 0 10px 30px rgba(0, 212, 170, 0.4);
 }
 
-.action-btn:disabled {
+.send-btn:disabled {
     background: #666;
     cursor: not-allowed;
     transform: none;
     box-shadow: none;
 }
 
-.style-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-    gap: 15px;
+.btn-icon {
+    font-size: 20px;
 }
 
-.style-card {
+.quick-prompts {
     display: flex;
-    flex-direction: column;
-    align-items: center;
+    flex-wrap: wrap;
     gap: 10px;
-    padding: 20px 15px;
-    background: rgba(255, 255, 255, 0.08);
-    border: 2px solid transparent;
-    border-radius: 15px;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    color: #fff;
+    margin-top: 15px;
 }
 
-.style-card:hover {
-    background: rgba(255, 255, 255, 0.12);
-    transform: translateY(-3px);
-}
-
-.style-card.selected {
-    border-color: #e94560;
-    background: rgba(233, 69, 96, 0.2);
-}
-
-.style-icon {
-    font-size: 32px;
-}
-
-.style-card span:last-child {
+.quick-btn {
+    padding: 8px 16px;
     font-size: 13px;
-    font-weight: 500;
-}
-
-.object-options {
-    display: flex;
-    flex-direction: column;
-    gap: 25px;
-}
-
-.option-group {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.option-group label {
-    font-size: 16px;
-    font-weight: 500;
+    background: rgba(255, 255, 255, 0.08);
     color: #ddd;
-}
-
-.option-group input {
-    padding: 14px 18px;
-    font-size: 16px;
-    background: rgba(255, 255, 255, 0.1);
-    border: 2px solid rgba(255, 255, 255, 0.2);
-    border-radius: 12px;
-    color: white;
-    outline: none;
-    transition: all 0.3s ease;
-}
-
-.option-group input:focus {
-    border-color: #e94560;
-}
-
-.option-group input::placeholder {
-    color: #888;
-}
-
-.filter-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-    gap: 15px;
-}
-
-.filter-card {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-    padding: 20px 15px;
-    background: rgba(255, 255, 255, 0.08);
-    border: 2px solid transparent;
-    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 20px;
     cursor: pointer;
     transition: all 0.3s ease;
-    color: #fff;
 }
 
-.filter-card:hover {
-    background: rgba(255, 255, 255, 0.12);
-    transform: translateY(-3px);
-}
-
-.filter-card.selected {
+.quick-btn:hover {
+    background: rgba(233, 69, 96, 0.3);
     border-color: #e94560;
-    background: rgba(233, 69, 96, 0.2);
-}
-
-.filter-preview {
-    width: 50px;
-    height: 50px;
-    border-radius: 10px;
-}
-
-.filter-preview.beauty {
-    background: linear-gradient(135deg, #ffeaa7, #fab1a0);
-}
-
-.filter-preview.warm {
-    background: linear-gradient(135deg, #ff7675, #fdcb6e);
-}
-
-.filter-preview.cool {
-    background: linear-gradient(135deg, #74b9ff, #a29bfe);
-}
-
-.filter-preview.dramatic {
-    background: linear-gradient(135deg, #2d3436, #636e72);
-}
-
-.filter-preview.bw {
-    background: linear-gradient(135deg, #2d3436, #dfe6e9);
-}
-
-.filter-preview.sepia {
-    background: linear-gradient(135deg, #b07219, #d4a574);
-}
-
-.filter-card span:last-child {
-    font-size: 13px;
-    font-weight: 500;
+    color: white;
 }
 
 .result-section {
@@ -449,7 +311,7 @@ body {
     left: 0;
     right: 0;
     bottom: 0;
-    background: rgba(0, 0, 0, 0.8);
+    background: rgba(0, 0, 0, 0.85);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -485,7 +347,7 @@ body {
     font-size: 14px;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 600px) {
     .logo h1 {
         font-size: 36px;
     }
@@ -494,16 +356,16 @@ body {
         padding: 40px 20px;
     }
 
-    .tabs {
+    .prompt-box {
         flex-direction: column;
     }
 
-    .tab {
-        min-width: 100%;
+    .send-btn {
+        width: 100%;
+        justify-content: center;
     }
 
-    .style-grid,
-    .filter-grid {
-        grid-template-columns: repeat(2, 1fr);
+    .quick-prompts {
+        justify-content: center;
     }
 }

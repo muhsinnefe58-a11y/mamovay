@@ -14,7 +14,7 @@
                 <span class="logo-icon">✨</span>
                 <h1>Mamovay</h1>
             </div>
-            <p class="tagline">AI ile Fotoğraflarınızı Dönüştürün</p>
+            <p class="tagline">Fotoğraf yükle, ne yapacağını yaz, AI dönüştürsün</p>
         </header>
 
         <main class="main-content">
@@ -39,104 +39,21 @@
                 </div>
             </div>
 
-            <div class="tools-section" id="toolsSection" style="display: none;">
-                <div class="tabs">
-                    <button class="tab active" data-tab="background">Arka Plan</button>
-                    <button class="tab" data-tab="style">Stil</button>
-                    <button class="tab" data-tab="object">Nesne</button>
-                    <button class="tab" data-tab="filter">Filtre</button>
-                </div>
-
-                <div class="tab-content active" id="backgroundTab">
-                    <h3>Arka Plan Kaldırma</h3>
-                    <p>Fotoğrafınızdan arka planı otomatik olarak kaldırın</p>
-                    <button class="action-btn" onclick="applyEdit('remove-background')">
-                        Arka Planı Kaldır
+            <div class="prompt-section" id="promptSection" style="display: none;">
+                <div class="prompt-box">
+                    <textarea id="promptInput" placeholder="Ne yapmamı istiyorsun? Örnek: 'Bu fotoğrafı gece yap', 'Arka planı okyanus yap', 'Anime stilinde yap'..." rows="3"></textarea>
+                    <button class="send-btn" id="sendBtn" onclick="generateImage()">
+                        <span>Gönder</span>
+                        <span class="btn-icon">→</span>
                     </button>
                 </div>
-
-                <div class="tab-content" id="styleTab">
-                    <h3>Stil Uygula</h3>
-                    <div class="style-grid">
-                        <button class="style-card" data-style="impressionist">
-                            <span class="style-icon">🎨</span>
-                            <span>Empresyonist</span>
-                        </button>
-                        <button class="style-card" data-style="pop_art">
-                            <span class="style-icon">🖼️</span>
-                            <span>Pop Art</span>
-                        </button>
-                        <button class="style-card" data-style="watercolor">
-                            <span class="style-icon">💧</span>
-                            <span>Sulu Boya</span>
-                        </button>
-                        <button class="style-card" data-style="oil_painting">
-                            <span class="style-icon">🖼️</span>
-                            <span>Yağlı Boya</span>
-                        </button>
-                        <button class="style-card" data-style="anime">
-                            <span class="style-icon">🎌</span>
-                            <span>Anime</span>
-                        </button>
-                        <button class="style-card" data-style="cyberpunk">
-                            <span class="style-icon">🌆</span>
-                            <span>Cyberpunk</span>
-                        </button>
-                        <button class="style-card" data-style="vintage">
-                            <span class="style-icon">📸</span>
-                            <span>Vintage</span>
-                        </button>
-                        <button class="style-card" data-style="minimalist">
-                            <span class="style-icon">◻️</span>
-                            <span>Minimalist</span>
-                        </button>
-                    </div>
-                </div>
-
-                <div class="tab-content" id="objectTab">
-                    <h3>Nesne Düzenleme</h3>
-                    <div class="object-options">
-                        <div class="option-group">
-                            <label>Nesne Kaldır</label>
-                            <input type="text" id="objectToRemove" placeholder="Kaldırılacak nesne (ör: ağaç, kedi)">
-                            <button class="action-btn" onclick="removeObject()">Kaldır</button>
-                        </div>
-                        <div class="option-group">
-                            <label>Nesne Ekle</label>
-                            <input type="text" id="objectToAdd" placeholder="Eklenecek nesne (ör: kelebek, çiçek)">
-                            <button class="action-btn" onclick="addObject()">Ekle</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="tab-content" id="filterTab">
-                    <h3>Filtre Uygula</h3>
-                    <div class="filter-grid">
-                        <button class="filter-card" data-filter="beauty">
-                            <span class="filter-preview beauty"></span>
-                            <span>Güzellik</span>
-                        </button>
-                        <button class="filter-card" data-filter="warm">
-                            <span class="filter-preview warm"></span>
-                            <span>Sıcak</span>
-                        </button>
-                        <button class="filter-card" data-filter="cool">
-                            <span class="filter-preview cool"></span>
-                            <span>Soğuk</span>
-                        </button>
-                        <button class="filter-card" data-filter="dramatic">
-                            <span class="filter-preview dramatic"></span>
-                            <span>Dramatik</span>
-                        </button>
-                        <button class="filter-card" data-filter="black_and_white">
-                            <span class="filter-preview bw"></span>
-                            <span>Siyah Beyaz</span>
-                        </button>
-                        <button class="filter-card" data-filter="sepia">
-                            <span class="filter-preview sepia"></span>
-                            <span>Sepya</span>
-                        </button>
-                    </div>
+                <div class="quick-prompts">
+                    <button class="quick-btn" onclick="setPrompt('Bu fotoğrafı gece yap')">🌙 Gece Yap</button>
+                    <button class="quick-btn" onclick="setPrompt('Arka planı okyanus yap')">🌊 Okyanus Yap</button>
+                    <button class="quick-btn" onclick="setPrompt('Anime stilinde yap')">🎌 Anime Yap</button>
+                    <button class="quick-btn" onclick="setPrompt('Yağlı boya resim yap')">🎨 Yağlı Boya</button>
+                    <button class="quick-btn" onclick="setPrompt('Karlı kış manzarası yap')">❄️ Karlı Yap</button>
+                    <button class="quick-btn" onclick="setPrompt('Uzayda yap')">🚀 Uzay Yap</button>
                 </div>
             </div>
 
@@ -156,7 +73,7 @@
             <div class="loading-content">
                 <div class="spinner"></div>
                 <p>AI çalışıyor...</p>
-                <span>Bu işlem birkaç saniye sürebilir</span>
+                <span>Fotoğrafınız dönüştürülüyor</span>
             </div>
         </div>
     </div>

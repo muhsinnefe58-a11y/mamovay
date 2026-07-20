@@ -193,6 +193,32 @@ async def apply_filter(
         raise HTTPException(status_code=500, detail=str(e))
 
 
+@app.post("/api/generate")
+async def generate_image(
+    file: UploadFile = File(...),
+    prompt: str = ""
+):
+    try:
+        if not prompt:
+            raise HTTPException(status_code=400, detail="Prompt gerekli")
+
+        contents = await file.read()
+
+        if not validate_image(contents):
+            raise HTTPException(status_code=400, detail="Geçersiz resim dosyası")
+
+        resized = resize_image(contents)
+        edited_b64 = await dalle_service.edit_image(resized, prompt)
+
+        return EditResponse(
+            success=True,
+            message="Görsel başarıyla oluşturuldu",
+            image_base64=edited_b64
+        )
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
 app.mount("/", StaticFiles(directory="../frontend", html=True), name="frontend")
 
 if __name__ == "__main__":
