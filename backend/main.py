@@ -1,5 +1,5 @@
 import os
-from fastapi import FastAPI, UploadFile, File, HTTPException
+from fastapi import FastAPI, UploadFile, File, Form, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse, JSONResponse
@@ -196,7 +196,7 @@ async def apply_filter(
 @app.post("/api/generate")
 async def generate_image(
     file: UploadFile = File(...),
-    prompt: str = ""
+    prompt: str = Form(...)
 ):
     try:
         if not prompt:
